@@ -68,10 +68,10 @@
     {
         "id": "723c86197d3ee2eb",
         "type": "ui-theme",
-        "name": "Theme Name",
+        "name": "SALARIS Theme",
         "colors": {
             "surface": "#fcfcfd",
-            "primary": "#0d74ce",
+            "primary": "#c2a40e",
             "bgPage": "#f9f9fb",
             "groupBg": "#ffffff",
             "groupOutline": "#d9d9e0"
@@ -118,7 +118,7 @@
     {
         "id": "da8dcfee354cebb4",
         "type": "ui-page",
-        "name": "SALARIS",
+        "name": "Beranda",
         "ui": "28bc7da10647304e",
         "path": "/page1",
         "icon": "home",
@@ -155,7 +155,7 @@
     {
         "id": "14059a405382876e",
         "type": "ui-group",
-        "name": "Group 1",
+        "name": "Mode Operasi",
         "page": "da8dcfee354cebb4",
         "width": "12",
         "height": "4",
@@ -169,13 +169,50 @@
         "tab": ""
     },
     {
+        "id": "9ca26a21cb40a5c2",
+        "type": "ui-page",
+        "name": "Tentang",
+        "ui": "28bc7da10647304e",
+        "path": "/page2",
+        "icon": "exclamation with circle",
+        "layout": "grid",
+        "theme": "30ceb3fb589e6d6d",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
         "id": "c191da1477ae2e68",
         "type": "ui-switch",
         "z": "2375b97b3dfbb132",
         "name": "",
         "label": "switch",
         "group": "14059a405382876e",
-        "order": 2,
+        "order": 4,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -210,7 +247,7 @@
         "name": "",
         "label": "slider",
         "tooltip": "",
-        "order": 3,
+        "order": 5,
         "width": 0,
         "height": 0,
         "passthru": false,
@@ -241,7 +278,7 @@
         "z": "2375b97b3dfbb132",
         "name": "",
         "group": "14059a405382876e",
-        "order": 1,
+        "order": 3,
         "width": "0",
         "height": "0",
         "label": "",
@@ -292,8 +329,8 @@
         "resendOnRefresh": true,
         "templateScope": "site:style",
         "className": "",
-        "x": 360,
-        "y": 260,
+        "x": 520,
+        "y": 280,
         "wires": [
             []
         ]
@@ -315,5 +352,47 @@
         "x": 610,
         "y": 40,
         "wires": []
+    },
+    {
+        "id": "84eb60a4819138b4",
+        "type": "ui-markdown",
+        "z": "2375b97b3dfbb132",
+        "group": "14059a405382876e",
+        "name": "",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "content": "# Markdown Content\n\nTest",
+        "className": "",
+        "x": 180,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "f2bffcd494440e92",
+        "type": "ui-template",
+        "z": "2375b97b3dfbb132",
+        "group": "14059a405382876e",
+        "page": "",
+        "ui": "",
+        "name": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <div class=\"fase-card\">\n        <!-- Garis vertikal aksen di sebelah kiri -->\n        <div class=\"fase-accent-line\" :style=\"{ backgroundColor: dataTampilan.warnaAksen }\"></div>\n        \n        <!-- Konten Teks -->\n        <div class=\"fase-content\">\n            <div class=\"fase-subtitle\">FASE PENCAHAYAAN</div>\n            <h2 class=\"fase-title\">{{ dataTampilan.judul }}</h2>\n            <p class=\"fase-desc\">{{ dataTampilan.deskripsi }}</p>\n            <div class=\"fase-badge\" :style=\"{ backgroundColor: dataTampilan.warnaBgBadge, color: dataTampilan.warnaAksen }\">\n                {{ dataTampilan.status }}\n            </div>\n        </div>\n\n        <!-- Ikon Bulat di Kanan -->\n        <div class=\"fase-icon-circle\" :style=\"{ backgroundColor: dataTampilan.warnaBgBadge }\">\n            {{ dataTampilan.ikon }}\n        </div>\n    </div>\n</template>\n\n<script>\n    export default {\n        computed: {\n            // Otomatis mendeteksi setiap kali ada msg.payload baru yang masuk\n            dataTampilan() {\n                let fase = '';\n                if (this.msg && this.msg.payload) {\n                    fase = String(this.msg.payload).toLowerCase();\n                }\n\n                if (fase === 'morning' || fase === 'pagi') {\n                    return {\n                        judul: 'Morning',\n                        deskripsi: 'Cahaya putih terang untuk meningkatkan fokus dan energi.',\n                        status: 'JADWAL AKTIF',\n                        warnaAksen: '#0288d1',\n                        warnaBgBadge: '#e1f5fe',\n                        ikon: '☀️'\n                    };\n                } else if (fase === 'evening' || fase === 'sore') {\n                    return {\n                        judul: 'Evening',\n                        deskripsi: 'Cahaya hangat dan redup untuk transisi menuju istirahat.',\n                        status: 'JADWAL AKTIF',\n                        warnaAksen: '#bfa100',\n                        warnaBgBadge: '#f7f1d5',\n                        ikon: '🔆'\n                    };\n                } else if (fase === 'night' || fase === 'malam') {\n                    return {\n                        judul: 'Night',\n                        deskripsi: 'Cahaya sangat redup untuk kenyamanan tidur.',\n                        status: 'MODE TIDUR',\n                        warnaAksen: '#5e35b1',\n                        warnaBgBadge: '#ede7f6',\n                        ikon: '🌙'\n                    };\n                }\n\n                // Tampilan bawaan sebelum ada data masuk\n                return {\n                    judul: 'Menunggu Data',\n                    deskripsi: 'Belum ada jadwal pencahayaan aktif.',\n                    status: 'STANDBY',\n                    warnaAksen: '#757575',\n                    warnaBgBadge: '#eeeeee',\n                    ikon: '⏳'\n                };\n            }\n        }\n    }\n</script>\n\n<style scoped>\n    .fase-card {\n        background-color: #ffffff;\n        border-radius: 16px;\n        padding: 20px 24px;\n        display: flex;\n        justify-content: space-between;\n        align-items: flex-start;\n        box-shadow: 0 2px 10px rgba(0,0,0,0.06);\n        font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n        color: #1e1e1e;\n        position: relative;\n        overflow: hidden;\n        width: 100%;\n    }\n    .fase-accent-line {\n        position: absolute;\n        left: 14px;\n        top: 18px;\n        bottom: 18px;\n        width: 4px;\n        border-radius: 4px;\n        transition: background-color 0.3s ease;\n    }\n    .fase-content {\n        padding-left: 16px;\n        text-align: left;\n    }\n    .fase-subtitle {\n        font-size: 11px;\n        font-weight: 600;\n        letter-spacing: 0.8px;\n        color: #666666;\n        text-transform: uppercase;\n        margin-bottom: 6px;\n    }\n    .fase-title {\n        font-size: 26px;\n        font-weight: 700;\n        margin: 0 0 6px 0;\n        color: #111111;\n    }\n    .fase-desc {\n        font-size: 13px;\n        color: #555555;\n        margin: 0 0 16px 0;\n        line-height: 1.4;\n    }\n    .fase-badge {\n        display: inline-block;\n        padding: 6px 14px;\n        border-radius: 20px;\n        font-size: 11px;\n        font-weight: 700;\n        letter-spacing: 0.5px;\n        transition: all 0.3s ease;\n    }\n    .fase-icon-circle {\n        width: 44px;\n        height: 44px;\n        border-radius: 50%;\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        font-size: 20px;\n        flex-shrink: 0;\n        transition: background-color 0.3s ease;\n    }\n</style>\n",
+        "noerr": 0,
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 500,
+        "y": 380,
+        "wires": [
+            []
+        ]
     }
 ]
